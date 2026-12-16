@@ -34,3 +34,10 @@ Mọi dự án, tính năng và đầu ra thực hiện cho người dùng phả
 
 - Không tự ý pha trộn font chữ lỗi thời (như Times New Roman mặc định, Comic Sans) hay màu sắc chói gắt khi chưa được người dùng yêu cầu khác.
 - Ưu tiên khoảng trắng hợp lý, phân cấp tiêu đề rõ ràng, bảng biểu dễ đọc và hỗ trợ hiển thị tiếng Việt có dấu chuẩn xác.
+
+---
+
+## 4. Kiểm tra Model AI & API trước khi tích hợp
+- Khi xây dựng sản phẩm/script/ứng dụng có sử dụng API AI (Gemini API, OpenAI, Claude...), **KHÔNG tự ý gắn cứng (hardcode) tên model cũ theo trí nhớ** (ví dụ `gemini-2.5-flash`, `gemini-1.5-*`...) có nguy cơ đã ngừng hỗ trợ (deprecated/sunset) gây lỗi khi chạy.
+- **Bắt buộc kiểm tra trước** model nào hiện còn đang được hỗ trợ chính thức (tra cứu tài liệu mới nhất của nhà cung cấp qua web hoặc gọi API liệt kê model nếu đã có API key) rồi chọn model **còn active, ổn định và hợp lý nhất** về chi phí/tốc độ cho nhu cầu dự án.
+- Tách tên model ra biến cấu hình / `.env` (ví dụ `GEMINI_MODEL=...`) thay vì ghi cứng rải rác trong mã nguồn để dễ nâng cấp khi nhà cung cấp ra model mới.
