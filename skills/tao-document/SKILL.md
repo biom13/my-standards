@@ -2,17 +2,17 @@
 name: tao-document
 description: >-
   Tạo hoặc cập nhật 2 bộ tài liệu chuẩn (Kỹ thuật & Logic và Yêu cầu tinh gọn)
-  ở cả 2 định dạng .md và .docx (tổng 4 file), gắn kèm Version sản phẩm và áp
-  dụng đúng Style 1 (Word). Kích hoạt khi người dùng yêu cầu "tạo document",
-  "cập nhật tài liệu", hoặc khi hoàn tất một hạng mục/phiên bản lớn.
+  ở cả 2 định dạng .md và .docx (tổng 4 file), lưu vào thư mục con Documents/
+  của thư mục làm việc, gắn kèm Version sản phẩm và áp dụng đúng Style 1 (Word).
+  Kích hoạt khi người dùng nói "document dùm tôi", "tạo document", "cập nhật tài liệu".
 ---
 
 # Tạo Document Chuẩn (Markdown + Word)
 
-Khi người dùng yêu cầu **"tạo document"** (hoặc tương tự) trong bất kỳ cuộc hội thoại nào, thực hiện đúng quy trình sau mà không cần hỏi lại quy cách:
+Khi người dùng yêu cầu **"document dùm tôi"**, **"tạo document"**, hoặc **"cập nhật tài liệu"** trong bất kỳ cuộc hội thoại nào, thực hiện đúng quy trình sau mà không cần hỏi lại quy cách:
 
 ## 1. Xác định thư mục lưu, tên dự án & Version
-- Lưu tài liệu vào **thư mục làm việc chính** của dự án hiện tại (workspace đang mở hoặc thư mục người dùng chỉ định; có thể đặt trong thư mục con `docs/` nếu dự án đã có sẵn `docs/`).
+- Tạo thư mục con **`Documents/`** ngay bên trong **thư mục làm việc chính** của cuộc hội thoại/dự án hiện tại (nếu chưa tồn tại) và lưu toàn bộ 4 file tài liệu vào trong `Documents/`.
 - Đặt `<TenDuAn>` ngắn gọn, không dấu (ví dụ: `FLT`, `BaoCao`, `ToolX`).
 - Xác định **Version hiện tại** theo chuẩn `vMAJOR.MINOR.PATCH` (đọc từ `VERSION`, `package.json`, `pyproject.toml`, hoặc `CHANGELOG.md`; nếu dự án mới chưa có thì mặc định `v1.0.0` và tạo file `VERSION`).
 
@@ -24,9 +24,9 @@ Mỗi tài liệu bắt buộc có khối metadata đầu trang:
 - **Ngày cập nhật:** `YYYY-MM-DD`
 
 ### Bộ 1: Tài liệu Kỹ thuật & Logic
-- Tên file:
-  - `01_Tai_lieu_Ky_thuat_va_Logic_<TenDuAn>.md`
-  - `01_Tai_lieu_Ky_thuat_va_Logic_<TenDuAn>.docx`
+- Tên file (lưu trong `Documents/`):
+  - `Documents/01_Tai_lieu_Ky_thuat_va_Logic_<TenDuAn>.md`
+  - `Documents/01_Tai_lieu_Ky_thuat_va_Logic_<TenDuAn>.docx`
 - Cấu trúc chuẩn gồm:
   1. **Tổng quan & Kiến trúc thư mục** (bảng liệt kê file/thư mục, vai trò, yêu cầu môi trường/thư viện).
   2. **Quy tắc dữ liệu đầu vào & Chuẩn hóa** (nguồn dữ liệu, cấu trúc cột/trường, lọc dữ liệu rác/ngoại lệ).
@@ -36,9 +36,9 @@ Mỗi tài liệu bắt buộc có khối metadata đầu trang:
   6. **Lịch sử phiên bản** (tóm tắt ngắn các mốc version của tài liệu).
 
 ### Bộ 2: Tài liệu Yêu cầu Tinh gọn
-- Tên file:
-  - `02_Yeu_cau_Tinh_gon_<TenDuAn>.md`
-  - `02_Yeu_cau_Tinh_gon_<TenDuAn>.docx`
+- Tên file (lưu trong `Documents/`):
+  - `Documents/02_Yeu_cau_Tinh_gon_<TenDuAn>.md`
+  - `Documents/02_Yeu_cau_Tinh_gon_<TenDuAn>.docx`
 - Nội dung tinh gọn toàn bộ các yêu cầu của người dùng qua các lần trao đổi thành **1 bảng tổng hợp rõ ràng** gồm các cột:
   `STT` | `Hạng mục` | `Yêu cầu đã chốt` | `Phiên bản` | `Trạng thái`
 - Kèm mục ngắn **Phạm vi ngoài luồng / Ghi chú mở** (nếu có).

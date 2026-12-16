@@ -16,10 +16,10 @@ Mọi dự án, tính năng và đầu ra thực hiện cho người dùng phả
 ---
 
 ## 2. Tài liệu bắt buộc (Song song `.md` và `.docx`)
-- Mỗi dự án hoặc phần việc chính phải có đầy đủ **2 bộ tài liệu chuẩn**, mỗi bộ lưu ở cả **2 định dạng `.md` và `.docx`** (tổng 4 file):
-  1. **Tài liệu Kỹ thuật & Logic:** `01_Tai_lieu_Ky_thuat_va_Logic_<TenDuAn>.md` & `.docx`
-  2. **Tài liệu Yêu cầu tinh gọn:** `02_Yeu_cau_Tinh_gon_<TenDuAn>.md` & `.docx`
-- Khi người dùng yêu cầu tạo/cập nhật tài liệu (ví dụ: *"tạo document"*, *"cập nhật tài liệu"*) hoặc khi hoàn tất một phiên bản/hạng mục lớn, hãy kích hoạt skill `tao-document` và áp dụng đúng **Style 1 (Word)** từ skill `style-word`.
+- Mỗi dự án hoặc phần việc chính phải có đầy đủ **2 bộ tài liệu chuẩn**, mỗi bộ lưu ở cả **2 định dạng `.md` và `.docx`** (tổng 4 file), đặt trong thư mục con **`Documents/`** của thư mục làm việc hiện tại:
+  1. **Tài liệu Kỹ thuật & Logic:** `Documents/01_Tai_lieu_Ky_thuat_va_Logic_<TenDuAn>.md` & `.docx`
+  2. **Tài liệu Yêu cầu tinh gọn:** `Documents/02_Yeu_cau_Tinh_gon_<TenDuAn>.md` & `.docx`
+- Khi người dùng yêu cầu ***"document dùm tôi"***, ***"tạo document"***, ***"cập nhật tài liệu"*** (hoặc tương tự), hãy kích hoạt skill `tao-document`, tự động tạo thư mục `Documents/` nếu chưa có và áp dụng đúng **Style 1 (Word)** từ skill `style-word`.
 
 ---
 
