@@ -1,7 +1,7 @@
 {
   "name": "my-standards",
   "displayName": "My Work Standards",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Bộ quy tắc làm việc cá nhân: tự động quản lý version (SemVer), xuất bộ tài liệu chuẩn (.md & .docx) và áp dụng hệ thống style hiện đại, sạch sẽ cho Word, Excel, Web.",
   "suggestedPrompts": [
     "Tạo document chuẩn (.md và .docx) cho dự án hiện tại",

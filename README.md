@@ -1,42 +1,36 @@
 # My Work Standards — Antigravity Plugin
 
-Bộ quy tắc làm việc cá nhân dùng cho Antigravity, bao gồm:
+Bộ quy tắc làm việc cá nhân dùng cho Antigravity trên Windows:
 - **Quy tắc cốt lõi (`rules/AGENTS.md`):** luôn bật trong mọi cuộc hội thoại.
 - **Tài liệu chuẩn (`skills/tao-document`):** tự động xuất 2 bộ tài liệu (Kỹ thuật & Logic, Yêu cầu tinh gọn) ở cả `.md` và `.docx`.
 - **Versioning (`skills/versioning`):** chuẩn `vMAJOR.MINOR.PATCH` + `VERSION` + `CHANGELOG.md`.
 - **Hệ thống Style thống nhất (Modern Slate & Indigo):**
-  - **Style 1 — Word (`skills/style-word`):** chuẩn trình bày `.docx` + module `docx_helper.py`.
-  - **Style 2 — Excel (`skills/style-excel`):** chuẩn trình bày `.xlsx` + module `xlsx_helper.py`.
+  - **Style 1 — Word (`skills/style-word`):** chuẩn trình bày `.docx` + `docx_helper.py`.
+  - **Style 2 — Excel (`skills/style-excel`):** chuẩn trình bày `.xlsx` + `xlsx_helper.py`.
   - **Style 3 — Web (`skills/style-web`):** design tokens `tokens.css` (Light/Dark mode) & quy tắc UI.
 
 ---
 
-## Đồng bộ sang máy khác qua GitHub
+## Cài đặt trên máy Windows mới (1 lệnh duy nhất)
 
-### Lần đầu đẩy lên GitHub (trên máy hiện tại)
-1. Tạo 1 repository **Private** mới trên GitHub (ví dụ `my-agy-standards`, không tick tạo sẵn README).
-2. Chạy lệnh trong PowerShell:
-   ```powershell
-   cd "$env:USERPROFILE\.gemini\config\plugins\my-standards"
-   git remote add origin https://github.com/<username>/my-agy-standards.git
-   git branch -M main
-   git push -u origin main
-   ```
+Chạy trong PowerShell để vừa tải plugin vừa cài sẵn `python-docx` và `openpyxl`:
 
-### Cài đặt trên máy mới
-Chỉ cần chạy 1 lệnh duy nhất:
 ```powershell
-git clone https://github.com/<username>/my-agy-standards.git "$env:USERPROFILE\.gemini\config\plugins\my-standards"
+git clone https://github.com/biom13/my-standards.git "$env:USERPROFILE\.gemini\config\plugins\my-standards"; & "$env:USERPROFILE\.gemini\config\plugins\my-standards\setup.ps1"
 ```
-Antigravity sẽ tự động nhận diện plugin ngay mà không cần cài đặt thêm.
 
-### Cập nhật đồng bộ giữa các máy
-- Sau khi chỉnh sửa quy tắc/style ở máy A:
+Antigravity sẽ tự động nhận diện và kích hoạt plugin ngay.
+
+---
+
+## Cập nhật đồng bộ giữa các máy
+
+- **Đẩy thay đổi lên GitHub (máy A):**
   ```powershell
   cd "$env:USERPROFILE\.gemini\config\plugins\my-standards"
   git add -A; git commit -m "Update standards"; git push
   ```
-- Trên máy B lấy bản mới nhất:
+- **Lấy bản mới nhất (máy B):**
   ```powershell
   cd "$env:USERPROFILE\.gemini\config\plugins\my-standards"
   git pull
