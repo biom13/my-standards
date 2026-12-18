@@ -2,6 +2,10 @@
 
 Tất cả các thay đổi đáng chú ý của plugin `my-standards` được ghi nhận tại đây theo chuẩn `vMAJOR.MINOR.PATCH`.
 
+## [v1.2.1] - 2026-12-18
+### Thêm mới (Added)
+- Thêm file `install.bat` cho phép bấm đúp cài đặt hoặc cập nhật nhanh plugin trên máy Windows khác mà không cần cài Git hay nhớ lệnh dài.
+
 ## [v1.2.0] - 2026-12-18
 ### Thêm mới (Added)
 - Bổ sung quy tắc **tạo bản backup cho version cũ** khi có thay đổi lớn (`MAJOR`, đổi cấu trúc/logic lõi) trong `rules/AGENTS.md` và `skills/versioning/SKILL.md`, lưu dạng file nén vào `Backups/<TenDuAn>_<VersionCu>_YYYY-MM-DD.zip`.

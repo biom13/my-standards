@@ -11,8 +11,12 @@ Bộ quy tắc làm việc cá nhân dùng cho Antigravity trên Windows:
 
 ---
 
-## Cài đặt trên máy Windows mới (1 lệnh duy nhất)
+## Cài đặt / Cập nhật trên máy Windows khác
 
+### Cách nhanh nhất (KHÔNG cần Git — chỉ bấm đúp)
+Lưu file **`install.bat`** (tải từ repo này) sang máy mới (qua USB / Drive / Zalo) rồi **bấm đúp chuột** để tự động tải bản mới nhất, cài plugin và cài thư viện Python (`python-docx`, `openpyxl`). Khi nào có bản mới, bấm đúp lại `install.bat` là tự cập nhật.
+
+### Cách dùng Git (1 lệnh duy nhất)
 Chạy trong PowerShell để vừa tải plugin vừa cài sẵn `python-docx` và `openpyxl`:
 
 ```powershell
