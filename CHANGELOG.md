@@ -2,6 +2,10 @@
 
 Tất cả các thay đổi đáng chú ý của plugin `my-standards` được ghi nhận tại đây theo chuẩn `vMAJOR.MINOR.PATCH`.
 
+## [v1.2.0] - 2026-12-18
+### Thêm mới (Added)
+- Bổ sung quy tắc **tạo bản backup cho version cũ** khi có thay đổi lớn (`MAJOR`, đổi cấu trúc/logic lõi) trong `rules/AGENTS.md` và `skills/versioning/SKILL.md`, lưu dạng file nén vào `Backups/<TenDuAn>_<VersionCu>_YYYY-MM-DD.zip`.
+
 ## [v1.1.0] - 2026-12-16
 ### Thêm mới (Added)
 - Thêm **Mục 4** vào `rules/AGENTS.md`: bắt buộc kiểm tra danh sách model AI đang còn được hỗ trợ và hợp lý trước khi tích hợp API (tránh dùng model đã ngừng support như `gemini-2.5-flash`), đồng thời tách tên model ra biến cấu hình/env.

@@ -10,6 +10,7 @@ Mọi dự án, tính năng và đầu ra thực hiện cho người dùng phả
   - `MINOR`: thêm tính năng mới, mở rộng chức năng nhưng tương thích ngược.
   - `PATCH`: sửa lỗi, tinh chỉnh nhỏ, tối ưu giao diện/tài liệu.
 - Lưu phiên bản hiện tại trong file `VERSION` ở thư mục gốc dự án (nếu dự án chưa có `package.json`/`pyproject.toml`) và ghi lịch sử thay đổi trong `CHANGELOG.md`.
+- **Backup version cũ khi có thay đổi lớn:** Trước khi thực hiện thay đổi lớn (nâng `MAJOR`, đổi cấu trúc thư mục, viết lại logic lõi hoặc đổi định dạng dữ liệu đầu vào/đầu ra), **bắt buộc tạo bản backup cho version cũ** lưu vào thư mục con `Backups/` của dự án (dạng nén `Backups/<TenDuAn>_vX.Y.Z_YYYY-MM-DD.zip`, loại trừ thư mục nặng/tạm như `.git`, `node_modules`, `.venv`, `__pycache__`, `Backups`).
 - Mọi tài liệu xuất ra (`.md`, `.docx`) và báo cáo phải hiển thị rõ **Version hiện tại** và **Ngày cập nhật**.
 - Khi cần khởi tạo hoặc nâng cấp phiên bản, đọc và thực hiện theo skill `versioning`.
 

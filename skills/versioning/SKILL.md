@@ -49,7 +49,19 @@ Tất cả các thay đổi đáng chú ý của dự án được ghi nhận t�
 
 ## 4. Quy trình khi nâng Version (Bump)
 1. Xác định mức tăng (`MAJOR` / `MINOR` / `PATCH`) dựa trên thay đổi thực tế (hỏi nhanh người dùng nếu ranh giới giữa `MINOR` và `MAJOR` chưa rõ).
-2. Cập nhật file `VERSION` (và `package.json` / `pyproject.toml` nếu có).
-3. Thêm mục mới lên đầu `CHANGELOG.md` kèm ngày hiện tại `YYYY-MM-DD`.
-4. Nếu dự án có bộ tài liệu (`01_Tai_lieu_Ky_thuat...`, `02_Yeu_cau_Tinh_gon...`), nhắc người dùng hoặc tự động đồng bộ số Version vào tài liệu.
-5. Nếu dự án dùng Git và người dùng yêu cầu phát hành: gợi ý `git tag vX.Y.Z`.
+2. **Nếu là thay đổi lớn (`MAJOR` hoặc refactor/đổi logic lõi):** Tạo bản backup của phiên bản cũ **trước khi** sửa mã nguồn/dữ liệu theo Mục 5 bên dưới.
+3. Cập nhật file `VERSION` (và `package.json` / `pyproject.toml` nếu có).
+4. Thêm mục mới lên đầu `CHANGELOG.md` kèm ngày hiện tại `YYYY-MM-DD` (ghi chú đường dẫn file backup nếu có).
+5. Nếu dự án có bộ tài liệu (`Documents/01_Tai_lieu_Ky_thuat...`, `Documents/02_Yeu_cau_Tinh_gon...`), nhắc người dùng hoặc tự động đồng bộ số Version vào tài liệu.
+6. Nếu dự án dùng Git và người dùng yêu cầu phát hành: gợi ý `git tag vX.Y.Z`.
+
+## 5. Quy tắc Backup phiên bản cũ
+- **Khi nào bắt buộc backup:**
+  - Nâng cấp `MAJOR` (ví dụ `v1.x.x` → `v2.0.0`).
+  - Thay đổi kiến trúc/thư mục lớn, viết lại logic xử lý lõi, đổi định dạng dữ liệu hoặc giao diện toàn diện.
+  - Khi người dùng yêu cầu backup thủ công trước khi thử nghiệm.
+- **Vị trí & định dạng lưu:**
+  - Lưu vào thư mục con `Backups/` ngay trong thư mục gốc dự án (tự tạo nếu chưa có).
+  - Tên file nén chuẩn: `Backups/<TenDuAn>_<VersionCu>_YYYY-MM-DD.zip` (ví dụ: `Backups/MyApp_v1.2.0_2026-12-18.zip`).
+- **Loại trừ khi nén (tránh phình dung lượng):** `.git/`, `node_modules/`, `.venv/`, `venv/`, `__pycache__/`, `Backups/`, `dist/`, `build/`, `*.log`.
+- **Với dự án có Git:** Nên thêm `Backups/` vào `.gitignore` để không đẩy file zip nặng lên GitHub (Git đã có sẵn `git tag vX.Y.Z` để lưu lịch sử).
