@@ -2,9 +2,10 @@
 name: versioning
 description: >-
   Quy trình quản lý phiên bản sản phẩm theo chuẩn Semantic Versioning
-  (vMAJOR.MINOR.PATCH), duy trì file VERSION và CHANGELOG.md. Kích hoạt khi khởi
-  tạo dự án mới, hoàn tất tính năng/bản sửa lỗi, hoặc khi người dùng yêu cầu
-  nâng version / đóng gói bản phát hành.
+  (vMAJOR.MINOR.PATCH), duy trì file VERSION, CHANGELOG.md đủ thông tin rollback
+  (điểm khôi phục, file bị ảnh hưởng, lưu ý cấu hình), backup khi thay đổi lớn
+  và quy trình rollback an toàn. Kích hoạt khi khởi tạo dự án, nâng version,
+  hoặc khi người dùng yêu cầu rollback.
 ---
 
 # Quy Tắc Quản Lý Version (`vMAJOR.MINOR.PATCH`)
@@ -26,7 +27,9 @@ Luôn dùng định dạng `vMAJOR.MINOR.PATCH` (ví dụ `v1.0.0`, `v1.2.3`):
    - Với dự án thông thường: đặt `VERSION` và `CHANGELOG.md` ở thư mục gốc dự án.
    - Với **file `.bat` độc lập** (`<TenScript>_vX.Y.Z.bat`): đặt `VERSION` và `CHANGELOG.md` **chung vào thư mục `Documents/<TenScript>_vX.Y.Z/`** của từng script để thư mục gốc gọn gàng, không bị trùng lặp giữa nhiều file `.bat`.
 
-## 3. Mẫu chuẩn `CHANGELOG.md`
+## 3. Mẫu chuẩn `CHANGELOG.md` (Đủ thông tin để Rollback)
+
+Mỗi phiên bản trong `CHANGELOG.md` bắt buộc ghi rõ 3 thông tin phục vụ khôi phục: **Điểm khôi phục** (`git tag`/commit hoặc file `Backups/...zip`), **File bị ảnh hưởng**, và **Lưu ý Rollback / Cấu hình** (nếu có).
 
 ```markdown
 # Changelog
@@ -34,6 +37,9 @@ Luôn dùng định dạng `vMAJOR.MINOR.PATCH` (ví dụ `v1.0.0`, `v1.2.3`):
 Tất cả các thay đổi đáng chú ý của dự án được ghi nhận tại đây theo chuẩn `vMAJOR.MINOR.PATCH`.
 
 ## [v1.1.0] - YYYY-MM-DD
+- **Khôi phục về bản trước (`v1.0.0`):** `git checkout v1.0.0` | Backup: `Backups/TenDuAn_v1.0.0_YYYY-MM-DD.zip` *(ghi "Không bắt buộc" nếu là bản PATCH nhỏ không đổi kiến trúc)*
+- **File bị ảnh hưởng:** `app.py` (sửa), `config.py` (sửa), `export_excel.py` (thêm)
+
 ### Thêm mới (Added)
 - Mô tả tính năng mới.
 
@@ -43,7 +49,12 @@ Tất cả các thay đổi đáng chú ý của dự án được ghi nhận t�
 ### Sửa lỗi (Fixed)
 - Mô tả lỗi đã khắc phục.
 
+### Lưu ý Rollback / Cấu hình (Breaking & Config)
+- Ghi rõ biến `.env`, cấu trúc cột Excel/DB, thư viện mới, hoặc bước cần hoàn tác nếu quay về bản cũ (ghi `Không có thay đổi phá vỡ tương thích.` nếu rollback thuần code là chạy được ngay).
+
 ## [v1.0.0] - YYYY-MM-DD
+- **File bị ảnh hưởng:** Khởi tạo toàn bộ cấu trúc dự án ban đầu.
+
 ### Thêm mới (Added)
 - Phát hành phiên bản đầu tiên.
 ```
@@ -66,3 +77,11 @@ Tất cả các thay đổi đáng chú ý của dự án được ghi nhận t�
   - Tên file nén chuẩn: `Backups/<TenDuAn>_<VersionCu>_YYYY-MM-DD.zip` (ví dụ: `Backups/MyApp_v1.2.0_2026-12-18.zip`).
 - **Loại trừ khi nén (tránh phình dung lượng):** `.git/`, `node_modules/`, `.venv/`, `venv/`, `__pycache__/`, `Backups/`, `dist/`, `build/`, `*.log`.
 - **Với dự án có Git:** Nên thêm `Backups/` vào `.gitignore` để không đẩy file zip nặng lên GitHub (Git đã có sẵn `git tag vX.Y.Z` để lưu lịch sử).
+
+## 6. Quy trình Rollback an toàn (Khi người dùng yêu cầu *"rollback về vX.Y.Z"*)
+1. **Đọc `CHANGELOG.md`:** Kiểm tra các phiên bản từ hiện tại lùi về `vX.Y.Z` để nắm rõ **File bị ảnh hưởng**, **Điểm khôi phục** (`git tag` hoặc `Backups/...zip`), và các **Lưu ý Rollback / Cấu hình** (`.env`, schema, thư viện).
+2. **Tạo backup an toàn cho trạng thái hiện tại trước khi hoàn tác:** Nén trạng thái hiện tại vào `Backups/<TenDuAn>_pre-rollback_YYYY-MM-DD_HHMM.zip` (để không bao giờ bị mất công sức nếu muốn quay lại sau).
+3. **Khôi phục mã nguồn:**
+   - Nếu có Git tag: khôi phục từ tag `vX.Y.Z` (ưu tiên tạo nhánh mới hoặc `git revert` / `git checkout vX.Y.Z -- .` để giữ nguyên lịch sử an toàn, không xóa lịch sử bằng `reset --hard` khi chưa được xác nhận).
+   - Nếu khôi phục từ file `Backups/<TenDuAn>_vX.Y.Z_*.zip`: giải nén vào thư mục dự án (giữ nguyên thư mục `Backups/` và `.env` của người dùng, không ghi đè mất cấu hình cá nhân).
+4. **Kiểm tra cấu hình & xác minh:** Áp dụng lại các lưu ý trong mục *Lưu ý Rollback / Cấu hình* (nếu có), cập nhật file `VERSION`, ghi thêm 1 mục vào `CHANGELOG.md` (ví dụ `Rollback từ vA.B.C về vX.Y.Z`) và chạy kiểm thử nhanh xác nhận sản phẩm hoạt động ổn định.
