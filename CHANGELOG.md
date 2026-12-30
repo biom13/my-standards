@@ -2,6 +2,26 @@
 
 Tất cả các thay đổi đáng chú ý của plugin `my-standards` được ghi nhận tại đây theo chuẩn `vMAJOR.MINOR.PATCH`.
 
+## [v1.4.0] - 2026-12-30
+- **Khôi phục về bản trước (`v1.3.0`):** `git checkout v1.3.0`
+- **File bị ảnh hưởng:** `rules/AGENTS.md` (sửa), `skills/tao-document/SKILL.md` (sửa), `plugin.json` (sửa), `VERSION` (sửa), `CHANGELOG.md` (sửa)
+
+### Thêm mới (Added)
+- Bổ sung quy tắc: nếu dự án/phần việc có sử dụng thư viện ngoài cần `requirements.txt`, tự động tạo và lưu luôn vào `Documents/requirements.txt` cùng bộ tài liệu chuẩn (kèm hướng dẫn `pip install -r Documents/requirements.txt`).
+
+### Lưu ý Rollback / Cấu hình (Breaking & Config)
+- Không có thay đổi phá vỡ tương thích.
+
+## [v1.3.0] - 2026-12-23
+- **Khôi phục về bản trước (`v1.2.1`):** `git checkout v1.2.1`
+- **File bị ảnh hưởng:** `rules/AGENTS.md` (sửa), `skills/tao-document/SKILL.md` (sửa), `skills/versioning/SKILL.md` (sửa), `plugin.json` (sửa), `VERSION` (sửa), `CHANGELOG.md` (sửa)
+
+### Thêm mới (Added)
+- Bổ sung quy tắc quản lý **file `.bat` độc lập** (không cần thư viện ngoài): mỗi file `<TenScript>_vX.Y.Z.bat` có thư mục tài liệu riêng `Documents/<TenScript>_vX.Y.Z/`, tự động đổi tên thư mục khi nâng version, và tuyệt đối không dùng đường dẫn cứng tới thư mục cha để chép sang máy khác dùng ngay.
+
+### Lưu ý Rollback / Cấu hình (Breaking & Config)
+- Không có thay đổi phá vỡ tương thích.
+
 ## [v1.2.1] - 2026-12-18
 ### Thêm mới (Added)
 - Thêm file `install.bat` cho phép bấm đúp cài đặt hoặc cập nhật nhanh plugin trên máy Windows khác mà không cần cài Git hay nhớ lệnh dài.

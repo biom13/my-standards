@@ -22,8 +22,9 @@ Luôn dùng định dạng `vMAJOR.MINOR.PATCH` (ví dụ `v1.0.0`, `v1.2.3`):
 
 ## 2. Nguồn lưu Version trong dự án
 1. Nếu dự án có manifest sẵn (`package.json`, `pyproject.toml`, `plugin.json`...): cập nhật trường `version` (không có chữ `v` ở đầu nếu chuẩn JSON/TOML yêu cầu, ví dụ `"1.0.0"`).
-2. Luôn duy trì 1 file `VERSION` ở thư mục gốc dự án chứa đúng 1 dòng (ví dụ `v1.0.0`) để mọi script và tài liệu dễ đọc thống nhất.
-3. Luôn duy trì file `CHANGELOG.md` ở thư mục gốc dự án.
+2. Luôn duy trì 1 file `VERSION` chứa đúng 1 dòng (ví dụ `v1.0.0`) và 1 file `CHANGELOG.md` để mọi script và tài liệu dễ đọc thống nhất:
+   - Với dự án thông thường: đặt `VERSION` và `CHANGELOG.md` ở thư mục gốc dự án.
+   - Với **file `.bat` độc lập** (`<TenScript>_vX.Y.Z.bat`): đặt `VERSION` và `CHANGELOG.md` **chung vào thư mục `Documents/<TenScript>_vX.Y.Z/`** của từng script để thư mục gốc gọn gàng, không bị trùng lặp giữa nhiều file `.bat`.
 
 ## 3. Mẫu chuẩn `CHANGELOG.md`
 
@@ -52,7 +53,7 @@ Tất cả các thay đổi đáng chú ý của dự án được ghi nhận t�
 2. **Nếu là thay đổi lớn (`MAJOR` hoặc refactor/đổi logic lõi):** Tạo bản backup của phiên bản cũ **trước khi** sửa mã nguồn/dữ liệu theo Mục 5 bên dưới.
 3. Cập nhật file `VERSION` (và `package.json` / `pyproject.toml` nếu có).
 4. Thêm mục mới lên đầu `CHANGELOG.md` kèm ngày hiện tại `YYYY-MM-DD` (ghi chú đường dẫn file backup nếu có).
-5. Nếu dự án có bộ tài liệu (`Documents/01_Tai_lieu_Ky_thuat...`, `Documents/02_Yeu_cau_Tinh_gon...`), nhắc người dùng hoặc tự động đồng bộ số Version vào tài liệu.
+5. Nếu dự án có bộ tài liệu (`Documents/01_Tai_lieu_Ky_thuat...`, `Documents/02_Yeu_cau_Tinh_gon...`), nhắc người dùng hoặc tự động đồng bộ số Version vào tài liệu. **Riêng với file `.bat` độc lập** (`<TenScript>_vX.Y.Z.bat`), tự động rename đồng bộ cả file `.bat` lẫn thư mục `Documents/<TenScript>_vX.Y.Z/` tương ứng (không hardcode đường dẫn cha).
 6. Nếu dự án dùng Git và người dùng yêu cầu phát hành: gợi ý `git tag vX.Y.Z`.
 
 ## 5. Quy tắc Backup phiên bản cũ

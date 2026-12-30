@@ -20,6 +20,11 @@ Mọi dự án, tính năng và đầu ra thực hiện cho người dùng phả
 - Mỗi dự án hoặc phần việc chính phải có đầy đủ **2 bộ tài liệu chuẩn**, mỗi bộ lưu ở cả **2 định dạng `.md` và `.docx`** (tổng 4 file), đặt trong thư mục con **`Documents/`** của thư mục làm việc hiện tại:
   1. **Tài liệu Kỹ thuật & Logic:** `Documents/01_Tai_lieu_Ky_thuat_va_Logic_<TenDuAn>.md` & `.docx`
   2. **Tài liệu Yêu cầu tinh gọn:** `Documents/02_Yeu_cau_Tinh_gon_<TenDuAn>.md` & `.docx`
+- **File `requirements.txt` (khi dự án cần thư viện ngoài):** Nếu phần việc/dự án có sử dụng thư viện Python cần cài đặt, **tự động tạo và lưu luôn `requirements.txt` vào thư mục `Documents/`** (`Documents/requirements.txt`) để quản lý tập trung cùng tài liệu, và ghi rõ lệnh cài `pip install -r Documents/requirements.txt` trong Tài liệu Kỹ thuật.
+- **Quy tắc riêng cho file `.bat` độc lập (không cần thư viện ngoài, chỉ có file `.bat` + tài liệu):**
+  - Mỗi file `<TenScript>_vX.Y.Z.bat` phải có thư mục con trùng tên (kèm version) trong `Documents/`: `Documents/<TenScript>_vX.Y.Z/` chứa gọn toàn bộ hồ sơ của script gồm **`VERSION`**, **`CHANGELOG.md`** và đủ **4 file tài liệu** (`.md` & `.docx`) — không để `VERSION` hay `CHANGELOG.md` rời ở thư mục gốc.
+  - Khi nâng version file `.bat`, **tự động đổi tên đồng bộ thư mục** `Documents/<TenScript>_vX.Y.Z/` tương ứng (và cập nhật version bên trong tài liệu).
+  - **Không dùng đường dẫn cứng** tới thư mục cha (dùng đường dẫn tương đối / `%~dp0` / thư mục làm việc hiện tại) để chép sang máy khác dùng ngay không cần khai báo lại.
 - Khi người dùng yêu cầu ***"document dùm tôi"***, ***"tạo document"***, ***"cập nhật tài liệu"*** (hoặc tương tự), hãy kích hoạt skill `tao-document`, tự động tạo thư mục `Documents/` nếu chưa có và áp dụng đúng **Style 1 (Word)** từ skill `style-word`.
 
 ---
