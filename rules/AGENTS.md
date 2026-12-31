@@ -48,3 +48,11 @@ Mọi dự án, tính năng và đầu ra thực hiện cho người dùng phả
 - Khi xây dựng sản phẩm/script/ứng dụng có sử dụng API AI (Gemini API, OpenAI, Claude...), **KHÔNG tự ý gắn cứng (hardcode) tên model cũ theo trí nhớ** (ví dụ `gemini-2.5-flash`, `gemini-1.5-*`...) có nguy cơ đã ngừng hỗ trợ (deprecated/sunset) gây lỗi khi chạy.
 - **Bắt buộc kiểm tra trước** model nào hiện còn đang được hỗ trợ chính thức (tra cứu tài liệu mới nhất của nhà cung cấp qua web hoặc gọi API liệt kê model nếu đã có API key) rồi chọn model **còn active, ổn định và hợp lý nhất** về chi phí/tốc độ cho nhu cầu dự án.
 - Tách tên model ra biến cấu hình / `.env` (ví dụ `GEMINI_MODEL=...`) thay vì ghi cứng rải rác trong mã nguồn để dễ nâng cấp khi nhà cung cấp ra model mới.
+
+---
+
+## 5. Quản trị Workspace & Tự động cập nhật `INDEX.md`
+- Khi làm việc trong một Workspace có phân ngăn (ví dụ `00_Standards`, `01_...`, `02_...`, `03_...`, `99_Archive`) và có file **`INDEX.md`** ở thư mục gốc Workspace (kể cả khi đang mở riêng một dự án con bên trong):
+  - **Tạo dự án / phần việc mới:** Đặt đúng ngăn phù hợp, không để dự án nằm lẻ ở thư mục gốc, và **tự động thêm 1 dòng vào đúng bảng trong `INDEX.md`**.
+  - **Nâng Version / Đổi tên / Archive:** **Tự động cập nhật cột `Version`**, hoặc chuyển mục tương ứng sang bảng `99_Archive` trong `INDEX.md`, đồng thời cập nhật dòng `Cập nhật lần cuối: YYYY-MM-DD`.
+- Khi người dùng yêu cầu ***"cập nhật INDEX"***, ***"đồng bộ INDEX"*** hoặc ***"kiểm tra workspace"***, kích hoạt skill `sync-index` để quét toàn bộ thư mục con, đọc `VERSION` thực tế, phát hiện thư mục đặt sai vị trí và đồng bộ lại `INDEX.md` khớp 100%.

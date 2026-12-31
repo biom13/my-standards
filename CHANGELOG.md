@@ -2,6 +2,17 @@
 
 Tất cả các thay đổi đáng chú ý của plugin `my-standards` được ghi nhận tại đây theo chuẩn `vMAJOR.MINOR.PATCH`.
 
+## [v1.5.0] - 2026-12-31
+- **Khôi phục về bản trước (`v1.4.1`):** `git checkout v1.4.1`
+- **File bị ảnh hưởng:** `rules/AGENTS.md` (sửa), `skills/sync-index/SKILL.md` (thêm), `plugin.json` (sửa), `README.md` (sửa), `VERSION` (sửa), `CHANGELOG.md` (sửa)
+
+### Thêm mới (Added)
+- Bổ sung **Mục 5 — Quản trị Workspace & Tự động cập nhật `INDEX.md`** vào `rules/AGENTS.md`: tự động phân ngăn khi tạo dự án mới và tự động cập nhật `INDEX.md` mỗi khi tạo mới, nâng `VERSION`, đổi tên hoặc chuyển dự án vào `99_Archive`.
+- Thêm skill mới **`skills/sync-index/SKILL.md`**: quét toàn bộ các ngăn trong Workspace gốc, đọc `VERSION` thực tế, cảnh báo thư mục nằm sai vị trí và đồng bộ lại `INDEX.md` khi người dùng yêu cầu *"cập nhật INDEX"* / *"kiểm tra workspace"*.
+
+### Lưu ý Rollback / Cấu hình (Breaking & Config)
+- Không có thay đổi phá vỡ tương thích.
+
 ## [v1.4.1] - 2026-12-30
 - **Khôi phục về bản trước (`v1.4.0`):** `git checkout v1.4.0`
 - **File bị ảnh hưởng:** `rules/AGENTS.md` (gộp), `skills/versioning/SKILL.md` (gộp), `plugin.json` (sửa), `VERSION` (sửa), `CHANGELOG.md` (sửa)

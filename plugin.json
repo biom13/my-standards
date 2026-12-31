@@ -1,11 +1,12 @@
 {
   "name": "my-standards",
   "displayName": "My Work Standards",
-  "version": "1.4.1",
-  "description": "Bộ quy tắc làm việc cá nhân: tự động quản lý version (SemVer), xuất bộ tài liệu chuẩn (.md & .docx) và áp dụng hệ thống style hiện đại, sạch sẽ cho Word, Excel, Web.",
+  "version": "1.5.0",
+  "description": "Bộ quy tắc làm việc cá nhân: tự động quản lý version (SemVer), xuất bộ tài liệu chuẩn (.md & .docx), quản trị Workspace/INDEX.md và áp dụng hệ thống style hiện đại, sạch sẽ cho Word, Excel, Web.",
   "suggestedPrompts": [
     "Tạo document chuẩn (.md và .docx) cho dự án hiện tại",
     "Tăng version sản phẩm và cập nhật CHANGELOG.md",
-    "Xuất báo cáo Excel hoặc giao diện Web theo đúng bộ style chuẩn"
+    "Xuất báo cáo Excel hoặc giao diện Web theo đúng bộ style chuẩn",
+    "Kiểm tra workspace và cập nhật file INDEX.md"
   ]
 }

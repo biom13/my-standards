@@ -4,6 +4,7 @@ Bộ quy tắc làm việc cá nhân dùng cho Antigravity trên Windows:
 - **Quy tắc cốt lõi (`rules/AGENTS.md`):** luôn bật trong mọi cuộc hội thoại.
 - **Tài liệu chuẩn (`skills/tao-document`):** tự động xuất 2 bộ tài liệu (Kỹ thuật & Logic, Yêu cầu tinh gọn) ở cả `.md` và `.docx`.
 - **Versioning (`skills/versioning`):** chuẩn `vMAJOR.MINOR.PATCH` + `VERSION` + `CHANGELOG.md`.
+- **Quản trị Workspace & `INDEX.md` (`skills/sync-index`):** tự động cập nhật mục lục `INDEX.md` khi tạo mới, nâng version hoặc archive dự án; quét kiểm tra toàn bộ workspace theo yêu cầu.
 - **Hệ thống Style thống nhất (Modern Slate & Indigo):**
   - **Style 1 — Word (`skills/style-word`):** chuẩn trình bày `.docx` + `docx_helper.py`.
   - **Style 2 — Excel (`skills/style-excel`):** chuẩn trình bày `.xlsx` + `xlsx_helper.py`.
